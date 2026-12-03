@@ -1,0 +1,24 @@
+def test_add_post():
+    url = "https://jsonplaceholder.typicode.com/posts"
+    
+    # Данные для отправки
+    body = {
+        "title": "API test",
+        "body": "created by python script",
+        "userId": 1
+    }
+    
+    # Шлем пост запрос
+    resp = requests.post(url, json=body)
+    
+    # Выводим в консоль, что вернул сервер
+    print(f"\nСтатус: {resp.status_code}")
+    print(f"Ответ: {resp.json()}")
+    
+    # 201 = Created, значит все ок
+    assert resp.status_code == 201
+    
+    # Достаем json и проверяем, что наши данные записались
+    data = resp.json()
+    assert data.get("title") == "API test"
+    assert data.get("userId") == 1
